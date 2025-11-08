@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Catálogo</title>
+		<link rel="stylesheet" href="css/style.css" />
+		<script src="js/script.js" defer></script>
+	</head>
+	<body onload="onLoad()">
+		<h1>Catálogo do João</h1>
+		<div id="search-area">
+			<!-- POR NOME -->
+			<div id="name-search">
+				<label for="search-name">Procurar:</label>
+				<input
+					type="text"
+					id="search-name"
+					placeholder="Procurar por Nome"
+					oninput="updateProducts()"
+				/>
+			</div>
+
+			<!-- POR NÚMERO -->
+			<div id="price-search" style="display: none">
+				<label for="search-name">Procurar:</label>
+				<input
+					type="number"
+					id="search-price"
+					placeholder="Procurar por Preço"
+					oninput="updateProducts()"
+				/>
+			</div>
+
+			<button id="name-search-toggle" onclick="togglePriceSearch('name')">
+				Procura por Nome
+			</button>
+			<button id="price-search-toggle" onclick="togglePriceSearch('price')">
+				Procura por Preço
+			</button>
+		</div>
+
+		<div id="item-list"></div>
+	</body>
+</html>
